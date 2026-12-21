@@ -1,0 +1,102 @@
+{
+    "questions": {
+        "q_category": {
+            "text": "What kind of preexisting relationship do you have with this person?",
+            "options": {
+                "professional": "Professional",
+                "personal": "Personal",
+                "other": "Other"
+            }
+        },
+        "q_specific_other": {
+            "text": "Who or what is it?",
+            "options": {
+                "ghost": "It's a ghost that's been haunting me",
+                "lovebot": "It's my lovebot",
+                "friends_ex": "It's my best friend's ex",
+                "console": "It's my XBOX/WII/PlayStation",
+                "pet": "It's my pet or other animal"
+            }
+        },
+        "q_ghost_like_movie": {
+            "text": "Like in that Demi Moore / Patrick Swayze movie?",
+            "options": {
+                "yes": "Yes, exacly like that!",
+                "no": "No, it's really nothing like that!"
+            }
+        },
+        "q_if_ghost_living": {
+            "text": "Would you have dated this person when among the living?",
+            "options": {
+                "yes": "Yes",
+                "no": "No"
+            }
+        },
+        "q_ex_how_long": {
+            "text": "How long since they stopped dating?",
+            "options": {
+                "didnt": "Well,technically, they haven't, really...",
+                "awhile": "Oh, it's been a while"
+            }
+        },
+        "q_ex_friendly": {
+            "text": "Are they still friends? Or enemies?",
+            "options": {
+                "friends": "They're friendly enough",
+                "enemies": "They have sworn to kill each other on sight"
+            }
+        },
+        "q_console_age": {
+            "text": "How old are you again?",
+            "options": {
+                "underage": "I'm under 18",
+                "adult": "I'm over 18"
+            }
+        },
+        "q_console_alone": {
+            "text": "Do you want to be alone for the rest of your life?",
+            "options": {
+                "yes": "Yes",
+                "no": "No"
+            }
+        },
+        "q_pet_really": {
+            "text": "Seriously? Like, you want to date an animal?",
+            "options": {
+                "yes": "Yes",
+                "not_exacly": "Ok, well, not \"date\" per se but..."
+            }
+        },
+        "q_pet_farmer": {
+            "text": "Are you a farmer?",
+            "options": {
+                "yes": "Yes",
+                "no": "No"
+            }
+        },
+        "q_lovebot_japan": {
+            "text": "Do you live in Japan?",
+            "options": {
+                "yes": "Yes",
+                "no": "No"
+            }
+        },
+        "q_lovebot_move": {
+            "text": "Will you please move there to make the rest of us feel better?",
+            "options": {
+                "yes": "Yes",
+                "no": "No"
+            }
+        }
+    },
+    "verdicts": {
+        "v_ghost_yes": "FUCK THAT GHOST",
+        "v_ex_clear": "CLEAR IT WITH YOUR FRIEND FIRST, BROS BEFORE HOS, RIGHT? OR VICE VERSA, AS THE CASE MAY BE",
+        "v_console_yes": "IT'S FOR THE BEST RIGHT NOW. GAME ON!",
+        "v_console_no": "PUT DOWN THE CONTROLLER AND GO TAKE A SHOWER. YOUR GENITALS WILL THANK YOU.",
+        "v_absolutely_not": "ABSOLUTELY NOT!!!",
+        "v_probably_better_not": "PROBABLY BETTER NOT",
+        "v_game_on": "IT'S FOR THE BEST RIGHT NOW. GAME ON!",
+        "v_downlow": "I GUESS IT'S OK, BUT KEEP IT ON THE DOWNLOW."
+    }
+}

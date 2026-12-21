@@ -1,0 +1,102 @@
+{
+    "questions": {
+        "q_category": {
+            "text": "Jaki rodzaj relacji łączy Cię już z tą osobą?",
+            "options": {
+                "professional": "Zawodowa",
+                "personal": "Osobista",
+                "other": "Inna"
+            }
+        },
+        "q_specific_other": {
+            "text": "Kto lub co to jest?",
+            "options": {
+                "ghost": "To duch, który mnie nawiedza",
+                "lovebot": "To mój lovebot",
+                "friends_ex": "To były/była mojego najlepszego przyjaciela",
+                "console": "To mój XBOX/WII/PlayStation",
+                "pet": "To mój zwierzak lub inne zwierzę"
+            }
+        },
+        "q_ghost_like_movie": {
+            "text": "Jak w tym filmie z Demi Moore i Patrickiem Swayze?",
+            "options": {
+                "yes": "Tak, dokładnie tak!",
+                "no": "Nie, to zupełnie nie to!"
+            }
+        },
+        "q_if_ghost_living": {
+            "text": "Czy umówiłbyś/umówiłabyś się z tą osobą, gdyby wciąż żyła?",
+            "options": {
+                "yes": "Tak",
+                "no": "Nie"
+            }
+        },
+        "q_ex_how_long": {
+            "text": "Jak długo minęło, odkąd przestali się spotykać?",
+            "options": {
+                "didnt": "Cóż, technicznie rzecz biorąc, w sumie nie przestali...",
+                "awhile": "Och, minęło już sporo czasu"
+            }
+        },
+        "q_ex_friendly": {
+            "text": "Czy nadal się przyjaźnią? Czy są wrogami?",
+            "options": {
+                "friends": "Są w miarę przyjaźnie nastawieni",
+                "enemies": "Poprzysięgli sobie śmierć, gdy tylko się zobaczą"
+            }
+        },
+        "q_console_age": {
+            "text": "Przypomnij mi, ile masz lat?",
+            "options": {
+                "underage": "Mam mniej niż 18 lat",
+                "adult": "Mam ponad 18 lat"
+            }
+        },
+        "q_console_alone": {
+            "text": "Czy chcesz być sam/sama do końca życia?",
+            "options": {
+                "yes": "Tak",
+                "no": "Nie"
+            }
+        },
+        "q_pet_really": {
+            "text": "Poważnie? Chcesz umawiać się ze zwierzęciem?",
+            "options": {
+                "yes": "Tak",
+                "not_exacly": "No dobrze, może nie dosłownie „umawiać”, ale..."
+            }
+        },
+        "q_pet_farmer": {
+            "text": "Czy jesteś rolnikiem?",
+            "options": {
+                "yes": "Tak",
+                "no": "Nie"
+            }
+        },
+        "q_lovebot_japan": {
+            "text": "Czy mieszkasz w Japonii?",
+            "options": {
+                "yes": "Tak",
+                "no": "Nie"
+            }
+        },
+        "q_lovebot_move": {
+            "text": "Czy mógłbyś/mogłabyś się tam przeprowadzić, żeby reszta z nas poczuła się lepiej?",
+            "options": {
+                "yes": "Tak",
+                "no": "Nie"
+            }
+        }
+    },
+    "verdicts": {
+        "v_ghost_yes": "PIERDOL TEGO DUCHA",
+        "v_ex_clear": "NAJPIERW UZGODNIJ TO Z PRZYJACIELEM – KUMPLE PRZED LASKAMI, PRAWDA? ALBO NA ODWRÓT, ZALEŻY OD SYTUACJI",
+        "v_console_yes": "NA TEN MOMENT TO NAJLEPSZE WYJŚCIE. GRAJ DALEJ!",
+        "v_console_no": "ODŁÓŻ PADA I IDŹ POD PRYSZNIC. TWOJE GENITALIA CI PODZIĘKUJĄ.",
+        "v_absolutely_not": "ABSOLUTNIE NIE!!!",
+        "v_probably_better_not": "CHYBA LEPIEJ NIE",
+        "v_game_on": "NA TEN MOMENT TO NAJLEPSZE WYJŚCIE. GRAJ DALEJ!",
+        "v_downlow": "MYŚLĘ, ŻE JEST OK, ALE TRZYMAJ TO W TAJEMNICY."
+    }
+}
