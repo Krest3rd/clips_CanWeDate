@@ -18,6 +18,16 @@
                 "pet": "It's my pet or other animal"
             }
         },
+        "q_specific_professional": {
+            "text": "Who or what is it?",
+            "options": {
+                "costar": "It's my costar",
+                "stalker": "It's my stalker",
+                "therapist": "It's my therapist",
+                "social-worker": "It's my social worker",
+                "landlord": "It's my landlord"
+            }
+        },
         "q_ghost_like_movie": {
             "text": "Like in that Demi Moore / Patrick Swayze movie?",
             "options": {
@@ -87,6 +97,48 @@
                 "yes": "Yes",
                 "no": "No"
             }
+        },
+        "q_costar_publicity": {
+            "text": "Are you just trying to generate publicity and dispel certain rumors?",
+            "options": {
+                "yes": "Yes",
+                "no": "No"
+            }
+        },
+        "q_stalker_order": {
+            "text": "Is there a restraining order involved?",
+            "options": {
+                "yes": "Yes",
+                "no": "No"
+            }
+        },
+        "q_stalker_only_one": {
+            "text": "When are you gonna realize that I'm the only one who's ever gonna love you?!",
+            "options": {
+                "today": "Today?",
+                "never": "Never"
+            }
+        },
+        "q_therapist_crazy": {
+            "text": "Are you crazy?",
+            "options": {
+                "maybe": "Maybe a little",
+                "no": "I don't think so"
+            }
+        },
+        "q_social_worker_kids": {
+            "text": "Is this just an attempt to get your kids back?",
+            "options": {
+                "yes": "Yes",
+                "no": "No"
+            }
+        },
+        "q_landlord_city": {
+            "text": "Do you live in either New York or San Francisco?",
+            "options": {
+                "yes": "Yes",
+                "no": "No"
+            }
         }
     },
     "verdicts": {
@@ -96,7 +148,10 @@
         "v_console_no": "PUT DOWN THE CONTROLLER AND GO TAKE A SHOWER. YOUR GENITALS WILL THANK YOU.",
         "v_absolutely_not": "ABSOLUTELY NOT!!!",
         "v_probably_better_not": "PROBABLY BETTER NOT",
-        "v_game_on": "IT'S FOR THE BEST RIGHT NOW. GAME ON!",
-        "v_downlow": "I GUESS IT'S OK, BUT KEEP IT ON THE DOWNLOW."
+        "v_downlow": "I GUESS IT'S OK, BUT KEEP IT ON THE DOWNLOW.",
+        "v_costar_pattinson": "HI, ROBERT PATTINSON.",
+        "v_costar_tape": "NOT ADVISED, BUT WE'LL ALLOW IT IF YOU MAKE A SEX TAPE.",
+        "v_left_ok": "INSERT LEFT OK PICTURE HERE",
+        "v_whatever_it_takes": "DO WHATEVER IT TAKES"
     }
 }

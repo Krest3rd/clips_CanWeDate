@@ -23,3 +23,11 @@
   =>
   (assert (ui-question (id q_specific_other) (attribute relationship)))
 )
+
+(defrule ask-specific-professional
+  (category professional)
+  (not (relationship ?))
+  (not (verdict))
+  =>
+  (assert (ui-question (id q_specific_professional) (attribute relationship)))
+)
