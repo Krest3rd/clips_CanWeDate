@@ -25,7 +25,9 @@
                 "stalker": "It's my stalker",
                 "therapist": "It's my therapist",
                 "social-worker": "It's my social worker",
-                "landlord": "It's my landlord"
+                "landlord": "It's my landlord",
+                "physician": "It's my physician",
+                "boss_coworker": "It's my boss/coworker"
             }
         },
         "q_ghost_like_movie": {
@@ -139,6 +141,20 @@
                 "yes": "Yes",
                 "no": "No"
             }
+        },
+        "q_physician_health": {
+            "text": "Is your health at any serious risk?",
+            "options": {
+                "yes": "Yes",
+                "no": "No"
+            }
+        },
+        "q_job_sucks": {
+            "text": "Does your job suck?",
+            "options": {
+                "yes": "Yes",
+                "no": "No"
+            }
         }
     },
     "verdicts": {
@@ -152,6 +168,7 @@
         "v_costar_pattinson": "HI, ROBERT PATTINSON.",
         "v_costar_tape": "NOT ADVISED, BUT WE'LL ALLOW IT IF YOU MAKE A SEX TAPE.",
         "v_left_ok": "INSERT LEFT OK PICTURE HERE",
+        "v_bone": "INSERT BONE PICTURE HERE",
         "v_whatever_it_takes": "DO WHATEVER IT TAKES"
     }
 }
