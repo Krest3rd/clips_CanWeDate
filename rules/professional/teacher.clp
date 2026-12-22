@@ -1,7 +1,6 @@
 (defrule verdict-teacher
-  (category professional)
   (relationship teacher)
-  (not (verdict (code ?)))
+  (not (verdict))
   =>
   (assert (verdict (code v_absolutely_not)))
 )

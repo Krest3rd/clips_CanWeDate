@@ -11,7 +11,7 @@
 
 (defrule ask-category
   (not (category ?))
-  (not (verdict (code ?)))
+  (not (verdict))
   =>
   (assert (ui-question
     (id q_category)
@@ -22,7 +22,7 @@
 (defrule ask-specific-other
   (category other)
   (not (relationship ?))
-  (not (verdict (code ?)))
+  (not (verdict))
   =>
   (assert (ui-question
     (id q_specific_other)
@@ -33,7 +33,7 @@
 (defrule ask-specific-professional
   (category professional)
   (not (relationship ?))
-  (not (verdict (code ?)))
+  (not (verdict))
   =>
   (assert (ui-question
     (id q_specific_professional)
@@ -44,7 +44,7 @@
 (defrule ask-personal-related
   (category personal)
   (not (is_related ?))
-  (not (verdict (code ?)))
+  (not (verdict))
   =>
   (assert (ui-question
     (id q_are_you_related)
@@ -56,7 +56,7 @@
   (category personal)
   (is_related no)
   (not (relationship ?))
-  (not (verdict (code ?)))
+  (not (verdict))
   =>
   (assert (ui-question
     (id q_specific_personal)

@@ -2,7 +2,7 @@
   (category personal)
   (is_related yes)
   (not (related_blood ?))
-  (not (verdict (code ?)))
+  (not (verdict))
   =>
   (assert (ui-question (id q_related_blood) (attribute related_blood) (options yes no)))
 )
@@ -12,7 +12,7 @@
   (is_related yes)
   (related_blood yes)
   (not (related_type ?))
-  (not (verdict (code ?)))
+  (not (verdict))
   =>
   (assert (ui-question
     (id q_related_type_blood)
@@ -25,7 +25,7 @@
   (is_related yes)
   (related_blood no)
   (not (related_type ?))
-  (not (verdict (code ?)))
+  (not (verdict))
   =>
   (assert (ui-question
     (id q_related_type_nonblood)
@@ -38,7 +38,7 @@
   (is_related yes)
   (related_blood yes)
   (related_type close_family)
-  (not (verdict (code ?)))
+  (not (verdict))
   =>
   (assert (verdict (code v_absolutely_not)))
 )
@@ -48,7 +48,7 @@
   (is_related yes)
   (related_blood no)
   (related_type brothers_wifes_cousin)
-  (not (verdict (code ?)))
+  (not (verdict))
   =>
   (assert (verdict (code v_make_it_happen)))
 )
@@ -59,7 +59,7 @@
   (related_blood no)
   (related_type step_adopted)
   (not (step_parents_married ?))
-  (not (verdict (code ?)))
+  (not (verdict))
   =>
   (assert (ui-question (id q_step_parents_married) (attribute step_parents_married) (options yes no)))
 )
@@ -71,7 +71,7 @@
   (related_type step_adopted)
   (step_parents_married yes)
   (not (step_woody_allen ?))
-  (not (verdict (code ?)))
+  (not (verdict))
   =>
   (assert (ui-question (id q_step_woody_allen) (attribute step_woody_allen) (options yes no)))
 )
@@ -83,7 +83,7 @@
   (related_type step_adopted)
   (step_parents_married yes)
   (step_woody_allen yes)
-  (not (verdict (code ?)))
+  (not (verdict))
   =>
   (assert (verdict (code v_make_it_happen)))
 )
@@ -95,7 +95,7 @@
   (related_type step_adopted)
   (step_parents_married yes)
   (step_woody_allen no)
-  (not (verdict (code ?)))
+  (not (verdict))
   =>
   (assert (verdict (code v_absolutely_not)))
 )
@@ -107,7 +107,7 @@
   (related_type step_adopted)
   (step_parents_married no)
   (not (step_grow_up ?))
-  (not (verdict (code ?)))
+  (not (verdict))
   =>
   (assert (ui-question (id q_step_grow_up) (attribute step_grow_up) (options yes no)))
 )
@@ -119,7 +119,7 @@
   (related_type step_adopted)
   (step_parents_married no)
   (step_grow_up yes)
-  (not (verdict (code ?)))
+  (not (verdict))
   =>
   (assert (verdict (code v_absolutely_not)))
 )
@@ -131,7 +131,7 @@
   (related_type step_adopted)
   (step_parents_married no)
   (step_grow_up no)
-  (not (verdict (code ?)))
+  (not (verdict))
   =>
   (assert (verdict (code v_downlow)))
 )
@@ -142,7 +142,7 @@
   (related_blood yes)
   (related_type second_cousin)
   (not (cousin_in_love ?))
-  (not (verdict (code ?)))
+  (not (verdict))
   =>
   (assert (ui-question (id q_cousin_in_love) (attribute cousin_in_love) (options in_love desperate)))
 )
@@ -153,7 +153,7 @@
   (related_blood yes)
   (related_type second_cousin)
   (cousin_in_love desperate)
-  (not (verdict (code ?)))
+  (not (verdict))
   =>
   (assert (verdict (code v_hang_in_there)))
 )
@@ -165,7 +165,7 @@
   (related_type second_cousin)
   (cousin_in_love in_love)
   (not (cousin_rural ?))
-  (not (verdict (code ?)))
+  (not (verdict))
   =>
   (assert (ui-question (id q_cousin_rural) (attribute cousin_rural) (options yes no)))
 )
@@ -177,7 +177,7 @@
   (related_type second_cousin)
   (cousin_in_love in_love)
   (cousin_rural yes)
-  (not (verdict (code ?)))
+  (not (verdict))
   =>
   (assert (verdict (code v_downlow)))
 )

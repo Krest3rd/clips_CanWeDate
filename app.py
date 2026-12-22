@@ -11,7 +11,9 @@ RULES_DIR = BASE_DIR / "rules"
 RULES_PATH = [RULES_DIR / "header.clp"] + sorted(
     p for p in RULES_DIR.rglob("*.clp") if p.name != "header.clp"
 )
-RESOURCES_PATH = BASE_DIR / "resources" / f"questions.{argv[1] if len(argv) > 1 else 'en'}.json"
+RESOURCES_PATH = (
+    BASE_DIR / "resources" / f"questions.{argv[1] if len(argv) > 1 else 'en'}.json"
+)
 
 
 class ClipsGateway:
@@ -35,7 +37,7 @@ class ClipsGateway:
         fact = self._find_fact("verdict")
         return str(fact["code"]) if fact is not None else None
 
-    def current_question(self) -> tuple[object, str, str, list[str]] | None:
+    def current_question(self) -> tuple[object, str, str] | None:
         fact = self._find_fact("ui-question")
         if fact is None:
             return None
@@ -47,7 +49,7 @@ class ClipsGateway:
         except KeyError:
             options = []
 
-        return fact, q_id, attribute, options
+        return fact, q_id, attribute #, options
 
     def submit_answer(self, question_fact, attribute: str, value: str) -> None:
         attr_sym = self._format_clips_symbol(attribute)
@@ -86,14 +88,13 @@ class CanWeDate:
         self.root = root
         self.gateway = gateway
         self.resources_dir = RESOURCES_PATH.parent
-        self.translations: dict[str, dict] = {}
+        self.language_files: dict[str, Path] = {}
         self.lang = argv[1] if len(argv) > 1 else "en"
         self.translationData: dict = {}
-        self.load_translation()
+        self.init_translations()
 
         self.current_question_fact = None
         self.current_attribute = ""
-        self.current_options: list[str] = []
 
         self.selected_value = tk.StringVar(value="")
         self.lang_buttons: dict[str, tk.Button] = {}
@@ -126,8 +127,12 @@ class CanWeDate:
         )
         self.lang_lbl.pack(side=tk.LEFT, padx=(0, 8))
 
-        for code in sorted(self.translations):
-            label = self.translations[code].get("language_name", code.upper())
+        for code in sorted(self.language_files):
+            label = (
+                self.translationData.get("language_name", code.upper())
+                if code == self.lang
+                else code.upper()
+            )
             btn = tk.Button(
                 lang_box,
                 text=label,
@@ -223,7 +228,6 @@ class CanWeDate:
     def _clear_active_question(self) -> None:
         self.current_question_fact = None
         self.current_attribute = ""
-        self.current_options = []
 
     def render_state(self, keep_selection: bool = False) -> None:
         prev_single = self.selected_value.get() if keep_selection else ""
@@ -233,8 +237,14 @@ class CanWeDate:
         self.lang_lbl.config(text=self._ui("language_label", "Language:"))
 
         for code, btn in self.lang_buttons.items():
+            is_active = code == self.lang
             btn.config(
-                bg="#880E4F" if code == self.lang else "#EC407A",
+                text=(
+                    self.translationData.get("language_name", code.upper())
+                    if is_active
+                    else code.upper()
+                ),
+                bg="#880E4F" if is_active else "#EC407A",
                 fg="white",
             )
 
@@ -301,7 +311,7 @@ class CanWeDate:
             self._clear_active_question()
             return
 
-        q_fact, q_id, attribute, clp_options = question
+        q_fact, q_id, attribute = question
         self.current_question_fact = q_fact
         self.current_attribute = attribute
         self.next_btn.config(state=tk.NORMAL)
@@ -334,8 +344,7 @@ class CanWeDate:
         self._wrappable.append(q_lbl)
 
         options_map = q_data.get("options", {})
-        option_keys = clp_options if clp_options else list(options_map.keys())
-        self.current_options = option_keys
+        option_keys = list(options_map.keys())
 
         self.selected_value.set(prev_single if prev_single in option_keys else "")
         for key in option_keys:
@@ -384,28 +393,40 @@ class CanWeDate:
 
         self.render_state()
 
-    def load_translation(self) -> None:
-        self.translations.clear()
-        for path in sorted(self.resources_dir.glob("questions.*.json")):
+    def init_translations(self) -> None:
+        self.language_files.clear()
+
+        for path in self.resources_dir.glob("questions.*.json"):
             lang_code = path.name.split(".")[1]
-            with open(path, "r", encoding="utf-8") as file:
-                self.translations[lang_code] = json.load(file)
+            self.language_files[lang_code] = path
 
         if RESOURCES_PATH.exists():
-            with open(RESOURCES_PATH, "r", encoding="utf-8") as file:
-                self.translations[self.lang] = json.load(file)
+            self.language_files[self.lang] = RESOURCES_PATH
 
-        if not self.translations:
-            raise FileNotFoundError(f"No questions.*.json files found in {self.resources_dir}")
+        if not self.language_files:
+            raise FileNotFoundError(
+                f"No questions.*.json files found in {self.resources_dir}"
+            )
 
-        if self.lang not in self.translations:
-            self.lang = sorted(self.translations)[0]
-        self.translationData = self.translations[self.lang]
+        if self.lang not in self.language_files:
+            self.lang = sorted(self.language_files)[0]
+
+        self.translationData = self._read_language(self.lang)
+
+    def _read_language(self, lang_code: str) -> dict:
+        path = self.language_files[lang_code]
+        with open(path, "r", encoding="utf-8") as file:
+            return json.load(file)
 
     def switch_language(self, lang_code: str) -> None:
-        if lang_code in self.translations and lang_code != self.lang:
+        if lang_code in self.language_files and lang_code != self.lang:
+            try:
+                data = self._read_language(lang_code)
+            except (OSError, json.JSONDecodeError) as exc:
+                messagebox.showerror("Translation error", str(exc))
+                return
             self.lang = lang_code
-            self.translationData = self.translations[self.lang]
+            self.translationData = data
             self.render_state(keep_selection=True)
 
     def go_back(self) -> None:
