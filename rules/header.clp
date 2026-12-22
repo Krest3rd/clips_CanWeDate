@@ -1,8 +1,6 @@
 (deftemplate ui-question
   (slot id (type SYMBOL))
   (slot attribute (type SYMBOL))
-  (slot selection-mode (type SYMBOL) (allowed-values single multi) (default single))
-  (slot empty-value (type SYMBOL) (default none))
   (multislot options (type SYMBOL))
 )
 

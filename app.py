@@ -18,7 +18,7 @@ class ClipsGateway:
     def __init__(self, rule_files: list[Path]) -> None:
         self.env = clips.Environment()
         self.rule_files = rule_files
-        self.history: list[tuple[str, list[str]]] = []
+        self.history: list[tuple[str, str]] = []
         self.reset()
 
     def reset(self) -> None:
@@ -35,7 +35,7 @@ class ClipsGateway:
         fact = self._find_fact("verdict")
         return str(fact["code"]) if fact is not None else None
 
-    def current_question(self) -> tuple[object, str, str, str, str, list[str]] | None:
+    def current_question(self) -> tuple[object, str, str, list[str]] | None:
         fact = self._find_fact("ui-question")
         if fact is None:
             return None
@@ -43,29 +43,19 @@ class ClipsGateway:
         q_id = str(fact["id"])
         attribute = str(fact["attribute"])
         try:
-            mode = str(fact["selection-mode"])
-        except KeyError:
-            mode = "single"
-        try:
-            empty_value = str(fact["empty-value"])
-        except KeyError:
-            empty_value = "none"
-        try:
             options = [str(opt) for opt in fact["options"]]
         except KeyError:
             options = []
 
-        return fact, q_id, attribute, mode, empty_value, options
+        return fact, q_id, attribute, options
 
-    def submit_answer(self, question_fact, attribute: str, values: str | list[str]) -> None:
+    def submit_answer(self, question_fact, attribute: str, value: str) -> None:
         attr_sym = self._format_clips_symbol(attribute)
-        raw_values = [values] if isinstance(values, str) else list(values)
-        val_syms = [self._format_clips_symbol(v) for v in raw_values]
+        val_sym = self._format_clips_symbol(value)
 
-        self.history.append((attr_sym, val_syms))
+        self.history.append((attr_sym, val_sym))
         question_fact.retract()
-        for val_sym in val_syms:
-            self.env.assert_string(f"({attr_sym} {val_sym})")
+        self.env.assert_string(f"({attr_sym} {val_sym})")
         self.env.run()
 
     def go_back(self) -> None:
@@ -74,9 +64,8 @@ class ClipsGateway:
         remaining = self.history[:-1]
         self.history = list(remaining)
         self.env.reset()
-        for attr_sym, val_syms in remaining:
-            for val_sym in val_syms:
-                self.env.assert_string(f"({attr_sym} {val_sym})")
+        for attr_sym, val_sym in remaining:
+            self.env.assert_string(f"({attr_sym} {val_sym})")
         self.env.run()
 
     def _format_clips_symbol(self, raw: str) -> str:
@@ -104,12 +93,9 @@ class CanWeDate:
 
         self.current_question_fact = None
         self.current_attribute = ""
-        self.current_mode = "single"
-        self.current_empty_value = "none"
         self.current_options: list[str] = []
 
         self.selected_value = tk.StringVar(value="")
-        self.multi_vars: dict[str, tk.BooleanVar] = {}
         self.lang_buttons: dict[str, tk.Button] = {}
         self._wrappable: list[tk.Widget] = []
 
@@ -237,17 +223,10 @@ class CanWeDate:
     def _clear_active_question(self) -> None:
         self.current_question_fact = None
         self.current_attribute = ""
-        self.current_mode = "single"
-        self.current_empty_value = "none"
         self.current_options = []
 
     def render_state(self, keep_selection: bool = False) -> None:
         prev_single = self.selected_value.get() if keep_selection else ""
-        prev_multi = (
-            {k for k, v in self.multi_vars.items() if v.get()}
-            if keep_selection
-            else set()
-        )
 
         self.root.title(self._ui("window_title", "Can We Date? — CLIPS Expert System"))
         self.header_lbl.config(text=self._ui("header_title", "Can We Date?"))
@@ -322,11 +301,9 @@ class CanWeDate:
             self._clear_active_question()
             return
 
-        q_fact, q_id, attribute, mode, empty_value, clp_options = question
+        q_fact, q_id, attribute, clp_options = question
         self.current_question_fact = q_fact
         self.current_attribute = attribute
-        self.current_mode = mode
-        self.current_empty_value = empty_value
         self.next_btn.config(state=tk.NORMAL)
 
         q_data = self.translationData.get("questions", {}).get(q_id)
@@ -360,65 +337,27 @@ class CanWeDate:
         option_keys = clp_options if clp_options else list(options_map.keys())
         self.current_options = option_keys
 
-        if mode == "multi":
-            hint = tk.Label(
+        self.selected_value.set(prev_single if prev_single in option_keys else "")
+        for key in option_keys:
+            rb = tk.Radiobutton(
                 self.options_frame,
-                text=self._ui(
-                    "multi_hint",
-                    "Select all that apply (leave empty if none apply):",
-                ),
+                text=options_map.get(key, key),
+                variable=self.selected_value,
+                value=key,
+                tristatevalue="__tristate__",
                 bg="white",
-                fg="#616161",
-                font=("Segoe UI", 9, "italic"),
+                activebackground="#FCE4EC",
+                selectcolor="white",
+                font=("Segoe UI", 11),
                 wraplength=wrap,
                 justify=tk.LEFT,
+                anchor=tk.W,
+                padx=4,
+                pady=2,
+                cursor="hand2",
             )
-            hint.pack(anchor=tk.W, pady=(0, 8))
-            self._wrappable.append(hint)
-
-            self.multi_vars = {}
-            for key in option_keys:
-                var = tk.BooleanVar(value=(key in prev_multi))
-                self.multi_vars[key] = var
-                cb = tk.Checkbutton(
-                    self.options_frame,
-                    text=options_map.get(key, key),
-                    variable=var,
-                    bg="white",
-                    activebackground="#FCE4EC",
-                    selectcolor="white",
-                    font=("Segoe UI", 11),
-                    wraplength=wrap,
-                    justify=tk.LEFT,
-                    anchor=tk.W,
-                    padx=4,
-                    pady=2,
-                    cursor="hand2",
-                )
-                cb.pack(fill=tk.X, pady=2)
-                self._wrappable.append(cb)
-        else:
-            self.selected_value.set(prev_single if prev_single in option_keys else "")
-            for key in option_keys:
-                rb = tk.Radiobutton(
-                    self.options_frame,
-                    text=options_map.get(key, key),
-                    variable=self.selected_value,
-                    value=key,
-                    tristatevalue="__tristate__",
-                    bg="white",
-                    activebackground="#FCE4EC",
-                    selectcolor="white",
-                    font=("Segoe UI", 11),
-                    wraplength=wrap,
-                    justify=tk.LEFT,
-                    anchor=tk.W,
-                    padx=4,
-                    pady=2,
-                    cursor="hand2",
-                )
-                rb.pack(fill=tk.X, pady=2)
-                self._wrappable.append(rb)
+            rb.pack(fill=tk.X, pady=2)
+            self._wrappable.append(rb)
 
         self.root.update_idletasks()
         self._update_scroll()
@@ -427,22 +366,17 @@ class CanWeDate:
         if self.current_question_fact is None:
             return
 
-        if self.current_mode == "multi":
-            selected = [k for k, v in self.multi_vars.items() if v.get()]
-            chosen = selected if selected else [self.current_empty_value]
-        else:
-            val = self.selected_value.get()
-            if not val:
-                messagebox.showwarning(
-                    self._ui("window_title", "Selection required"),
-                    self._ui("select_option_warning", "Please select an option."),
-                )
-                return
-            chosen = [val]
+        val = self.selected_value.get()
+        if not val:
+            messagebox.showwarning(
+                self._ui("window_title", "Selection required"),
+                self._ui("select_option_warning", "Please select an option."),
+            )
+            return
 
         try:
             self.gateway.submit_answer(
-                self.current_question_fact, self.current_attribute, chosen
+                self.current_question_fact, self.current_attribute, val
             )
         except ValueError as exc:
             messagebox.showerror("Invalid value", str(exc))

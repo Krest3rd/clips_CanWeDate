@@ -323,7 +323,6 @@
         "next_button": "Next →",
         "back_button": "← Back",
         "restart_button": "Start Over",
-        "multi_hint": "Select all that apply (leave empty if none apply):",
         "select_option_warning": "Please select an option before continuing.",
         "verdict_title": "Verdict"
     }

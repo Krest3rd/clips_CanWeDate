@@ -323,7 +323,6 @@
         "next_button": "Dalej →",
         "back_button": "← Wstecz",
         "restart_button": "Zacznij od nowa",
-        "multi_hint": "Zaznacz wszystkie pasujące (pozostaw puste, jeśli żadne nie pasuje):",
         "select_option_warning": "Wybierz odpowiedź przed przejściem dalej.",
         "verdict_title": "Werdykt"
     }
