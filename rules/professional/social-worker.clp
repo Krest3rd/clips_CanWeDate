@@ -1,23 +1,26 @@
 (defrule ask-social-worker-kids
-  (relationship social-worker)
+  (category professional)
+  (relationship social_worker)
   (not (social_worker_kids ?))
-  (not (verdict))
-=>
-  (assert (ui-question (id q_social_worker_kids) (attribute social_worker_kids)))
+  (not (verdict (code ?)))
+  =>
+  (assert (ui-question (id q_social_worker_kids) (attribute social_worker_kids) (options yes no)))
 )
 
 (defrule verdict-social-worker-yes
-  (relationship social-worker)
+  (category professional)
+  (relationship social_worker)
   (social_worker_kids yes)
-  (not (verdict))
-=>
+  (not (verdict (code ?)))
+  =>
   (assert (verdict (code v_whatever_it_takes)))
 )
 
 (defrule verdict-social-worker-no
-  (relationship social-worker)
+  (category professional)
+  (relationship social_worker)
   (social_worker_kids no)
-  (not (verdict))
-=>
+  (not (verdict (code ?)))
+  =>
   (assert (verdict (code v_probably_better_not)))
 )
