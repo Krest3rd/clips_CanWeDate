@@ -1,28 +1,30 @@
 import json
 from pathlib import Path
-import tkinter as tk
-from tkinter import messagebox
-import clips
 from sys import argv
+import tkinter as tk
+from tkinter import messagebox, ttk
+import clips
 
 
 BASE_DIR = Path(__file__).parent
 RULES_DIR = BASE_DIR / "rules"
-RULES_DIR = BASE_DIR / "rules"
 RULES_PATH = [RULES_DIR / "header.clp"] + sorted(
     p for p in RULES_DIR.rglob("*.clp") if p.name != "header.clp"
 )
-RESOURCES_PATH = BASE_DIR / "resources" / f"questions.{argv[1] if len(argv) > 1 else 'en'}.json"
+RESOURCES_PATH = (
+    BASE_DIR / "resources" / f"questions.{argv[1] if len(argv) > 1 else 'en'}.json"
+)
 
 
 class ClipsGateway:
     def __init__(self, rule_files: list[Path]) -> None:
         self.env = clips.Environment()
-        self.env
         self.rule_files = rule_files
+        self.history: list[tuple[str, str]] = []
         self.reset()
 
     def reset(self) -> None:
+        self.history.clear()
         self.env.clear()
         for path in self.rule_files:
             if not path.exists():
@@ -39,13 +41,33 @@ class ClipsGateway:
         fact = self._find_fact("ui-question")
         if fact is None:
             return None
-        return fact, str(fact["id"]), str(fact["attribute"])
+
+        q_id = str(fact["id"])
+        attribute = str(fact["attribute"])
+        try:
+            options = [str(opt) for opt in fact["options"]]
+        except KeyError:
+            options = []
+
+        return fact, q_id, attribute #, options
 
     def submit_answer(self, question_fact, attribute: str, value: str) -> None:
         attr_sym = self._format_clips_symbol(attribute)
         val_sym = self._format_clips_symbol(value)
+
+        self.history.append((attr_sym, val_sym))
         question_fact.retract()
         self.env.assert_string(f"({attr_sym} {val_sym})")
+        self.env.run()
+
+    def go_back(self) -> None:
+        if not self.history:
+            return
+        remaining = self.history[:-1]
+        self.history = list(remaining)
+        self.env.reset()
+        for attr_sym, val_sym in remaining:
+            self.env.assert_string(f"({attr_sym} {val_sym})")
         self.env.run()
 
     def _format_clips_symbol(self, raw: str) -> str:
@@ -65,115 +87,351 @@ class CanWeDate:
     def __init__(self, root: tk.Tk, gateway: ClipsGateway) -> None:
         self.root = root
         self.gateway = gateway
-        self.load_translation();
-
-        self.root.title("Can We Date? — CLIPS Expert System")
-        self.root.geometry("560x360")
+        self.resources_dir = RESOURCES_PATH.parent
+        self.language_files: dict[str, Path] = {}
+        self.lang = argv[1] if len(argv) > 1 else "en"
+        self.translationData: dict = {}
+        self.init_translations()
 
         self.current_question_fact = None
         self.current_attribute = ""
-        self.selected_value = tk.StringVar()
 
-        self.title_label = tk.Label(
-            root, text="", font=("Arial", 13, "bold"), wraplength=500, justify="left"
-        )
-        self.title_label.pack(pady=(24, 16), padx=24, anchor="w")
+        self.selected_value = tk.StringVar(value="")
+        self.lang_buttons: dict[str, tk.Button] = {}
+        self._wrappable: list[tk.Widget] = []
 
-        self.options_frame = tk.Frame(root)
-        self.options_frame.pack(fill="both", expand=True, padx=24, anchor="w")
+        self.root.geometry("740x620")
+        self.root.minsize(600, 480)
+        self.root.configure(bg="#F7F5F8")
 
-        btn_frame = tk.Frame(root)
-        btn_frame.pack(fill="x", pady=16, padx=24)
-
-        tk.Button(btn_frame, text="Restart", command=self.restart).pack(side="left")
-        tk.Button(btn_frame, text="Reload", command=self.reload).pack(side="left") # DEBUG ONLY: remove later
-        self.next_btn = tk.Button(btn_frame, text="Next", command=self.submit_answer)
-        self.next_btn.pack(side="right")
-
+        self._build_ui()
         self.render_state()
+
+    def _ui(self, key: str, default: str) -> str:
+        return self.translationData.get("ui", {}).get(key, default)
+
+    def _build_ui(self) -> None:
+        top = tk.Frame(self.root, bg="#D81B60", padx=18, pady=12)
+        top.pack(side=tk.TOP, fill=tk.X)
+
+        self.header_lbl = tk.Label(
+            top, bg="#D81B60", fg="white", font=("Segoe UI", 16, "bold")
+        )
+        self.header_lbl.pack(side=tk.LEFT)
+
+        lang_box = tk.Frame(top, bg="#D81B60")
+        lang_box.pack(side=tk.RIGHT)
+
+        self.lang_lbl = tk.Label(
+            lang_box, bg="#D81B60", fg="white", font=("Segoe UI", 10, "bold")
+        )
+        self.lang_lbl.pack(side=tk.LEFT, padx=(0, 8))
+
+        for code in sorted(self.language_files):
+            label = (
+                self.translationData.get("language_name", code.upper())
+                if code == self.lang
+                else code.upper()
+            )
+            btn = tk.Button(
+                lang_box,
+                text=label,
+                command=lambda c=code: self.switch_language(c),
+                font=("Segoe UI", 9, "bold"),
+                relief=tk.FLAT,
+                bd=0,
+                highlightthickness=0,
+                padx=10,
+                pady=4,
+                cursor="hand2",
+                activebackground="#AD1457",
+                activeforeground="white",
+            )
+            btn.pack(side=tk.LEFT, padx=3)
+            self.lang_buttons[code] = btn
+
+        btn_frame = tk.Frame(self.root, bg="#F7F5F8", padx=20, pady=12)
+        btn_frame.pack(side=tk.BOTTOM, fill=tk.X)
+
+        self.back_btn = ttk.Button(btn_frame, command=self.go_back)
+        self.back_btn.pack(side=tk.LEFT)
+
+        self.restart_btn = ttk.Button(btn_frame, command=self.restart)
+        self.restart_btn.pack(side=tk.LEFT, padx=8)
+
+        self.next_btn = ttk.Button(btn_frame, command=self.submit_answer)
+        self.next_btn.pack(side=tk.RIGHT)
+
+        card_outer = tk.Frame(self.root, bg="white", bd=1, relief=tk.SOLID)
+        card_outer.pack(side=tk.TOP, fill=tk.BOTH, expand=True, padx=20, pady=(16, 4))
+
+        self.card_canvas = tk.Canvas(
+            card_outer, bg="white", highlightthickness=0, bd=0
+        )
+        self.card_scroll = ttk.Scrollbar(
+            card_outer, orient=tk.VERTICAL, command=self.card_canvas.yview
+        )
+        self.card_canvas.configure(yscrollcommand=self.card_scroll.set)
+        self.card_canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+
+        self.options_frame = tk.Frame(self.card_canvas, bg="white", padx=24, pady=20)
+        self._card_window = self.card_canvas.create_window(
+            (0, 0), window=self.options_frame, anchor="nw"
+        )
+
+        self.options_frame.bind("<Configure>", self._update_scroll)
+        self.card_canvas.bind("<Configure>", self._on_canvas_resize)
+        self.root.bind_all("<MouseWheel>", self._on_mousewheel)
+        self.root.bind_all("<Button-4>", lambda _e: self._scroll_units(-1))
+        self.root.bind_all("<Button-5>", lambda _e: self._scroll_units(1))
+
+    def _on_canvas_resize(self, event) -> None:
+        self.card_canvas.itemconfigure(self._card_window, width=event.width)
+        wrap = max(320, event.width - 80)
+        for widget in self._wrappable:
+            if widget.winfo_exists():
+                widget.config(wraplength=wrap)
+        self._update_scroll()
+
+    def _update_scroll(self, _event=None) -> None:
+        bbox = self.card_canvas.bbox("all")
+        if not bbox:
+            return
+        self.card_canvas.configure(scrollregion=bbox)
+        if (bbox[3] - bbox[1]) > self.card_canvas.winfo_height():
+            if not self.card_scroll.winfo_ismapped():
+                self.card_scroll.pack(side=tk.RIGHT, fill=tk.Y)
+        else:
+            if self.card_scroll.winfo_ismapped():
+                self.card_scroll.pack_forget()
+            self.card_canvas.yview_moveto(0)
+
+    def _on_mousewheel(self, event) -> None:
+        if event.delta:
+            self._scroll_units(int(-1 * (event.delta / 120)))
+
+    def _scroll_units(self, units: int) -> None:
+        bbox = self.card_canvas.bbox("all")
+        if bbox and (bbox[3] - bbox[1]) > self.card_canvas.winfo_height():
+            self.card_canvas.yview_scroll(units, "units")
+
+    def _current_wrap(self) -> int:
+        width = self.card_canvas.winfo_width()
+        return max(320, (width if width > 100 else 660) - 80)
 
     def clear_options(self) -> None:
         for widget in self.options_frame.winfo_children():
             widget.destroy()
-        self.selected_value.set("")
+        self._wrappable.clear()
+        self.card_canvas.yview_moveto(0)
 
     def _clear_active_question(self) -> None:
         self.current_question_fact = None
         self.current_attribute = ""
 
-    def render_state(self) -> None:
+    def render_state(self, keep_selection: bool = False) -> None:
+        prev_single = self.selected_value.get() if keep_selection else ""
+
+        self.root.title(self._ui("window_title", "Can We Date? — CLIPS Expert System"))
+        self.header_lbl.config(text=self._ui("header_title", "Can We Date?"))
+        self.lang_lbl.config(text=self._ui("language_label", "Language:"))
+
+        for code, btn in self.lang_buttons.items():
+            is_active = code == self.lang
+            btn.config(
+                text=(
+                    self.translationData.get("language_name", code.upper())
+                    if is_active
+                    else code.upper()
+                ),
+                bg="#880E4F" if is_active else "#EC407A",
+                fg="white",
+            )
+
+        self.back_btn.config(
+            text=self._ui("back_button", "← Back"),
+            state=tk.NORMAL if self.gateway.history else tk.DISABLED,
+        )
+        self.restart_btn.config(text=self._ui("restart_button", "Restart"))
+        self.next_btn.config(text=self._ui("next_button", "Next"))
+
         self.clear_options()
+        wrap = self._current_wrap()
 
         verdict_code = self.gateway.current_verdict()
         if verdict_code is not None:
-            text = self.translationData["verdicts"].get(verdict_code, verdict_code)
-            self.title_label.config(text="Result:")
+            raw = self.translationData.get("verdicts", {}).get(verdict_code, verdict_code)
+            text = raw.get("text", verdict_code) if isinstance(raw, dict) else str(raw)
+
             tk.Label(
                 self.options_frame,
+                text=self._ui("verdict_title", "Result").upper(),
+                bg="#D81B60",
+                fg="white",
+                font=("Segoe UI", 10, "bold"),
+                padx=12,
+                pady=4,
+            ).pack(pady=(32, 16))
+
+            v_lbl = tk.Label(
+                self.options_frame,
                 text=text,
-                font=("Arial", 14, "bold"),
-                fg="#c2185b",
-                wraplength=480,
-                justify="left",
-            ).pack(anchor="w", pady=10)
-            self.next_btn.config(state="disabled")
+                bg="white",
+                fg="#AD1457",
+                font=("Segoe UI", 14, "bold"),
+                wraplength=wrap,
+                justify=tk.CENTER,
+            )
+            v_lbl.pack(pady=8)
+            self._wrappable.append(v_lbl)
+
+            self.next_btn.pack_forget()
             self._clear_active_question()
+            self.root.update_idletasks()
+            self._update_scroll()
             return
+
+        if not self.next_btn.winfo_ismapped():
+            self.next_btn.pack(side=tk.RIGHT)
 
         question = self.gateway.current_question()
         if question is None:
-            self.title_label.config(text="No active question or verdict found.")
-            self.next_btn.config(state="disabled")
+            lbl = tk.Label(
+                self.options_frame,
+                text="No active question or verdict found.",
+                bg="white",
+                fg="#212121",
+                font=("Segoe UI", 12, "bold"),
+                wraplength=wrap,
+                justify=tk.LEFT,
+            )
+            lbl.pack(anchor=tk.W, pady=10)
+            self._wrappable.append(lbl)
+            self.next_btn.config(state=tk.DISABLED)
             self._clear_active_question()
             return
 
         q_fact, q_id, attribute = question
         self.current_question_fact = q_fact
         self.current_attribute = attribute
-        self.next_btn.config(state="normal")
+        self.next_btn.config(state=tk.NORMAL)
 
-        q_data = self.translationData["questions"].get(q_id)
+        q_data = self.translationData.get("questions", {}).get(q_id)
         if not q_data:
-            self.title_label.config(text=f"Missing resource entry for: {q_id}")
+            lbl = tk.Label(
+                self.options_frame,
+                text=f"Missing resource entry for: {q_id}",
+                bg="white",
+                fg="#212121",
+                font=("Segoe UI", 12, "bold"),
+                wraplength=wrap,
+                justify=tk.LEFT,
+            )
+            lbl.pack(anchor=tk.W, pady=10)
+            self._wrappable.append(lbl)
             return
 
-        self.title_label.config(text=q_data["text"])
+        q_lbl = tk.Label(
+            self.options_frame,
+            text=q_data["text"],
+            bg="white",
+            fg="#212121",
+            font=("Segoe UI", 13, "bold"),
+            wraplength=wrap,
+            justify=tk.LEFT,
+        )
+        q_lbl.pack(anchor=tk.W, pady=(0, 12))
+        self._wrappable.append(q_lbl)
 
-        for key, label in q_data["options"].items():
-            tk.Radiobutton(
+        options_map = q_data.get("options", {})
+        option_keys = list(options_map.keys())
+
+        self.selected_value.set(prev_single if prev_single in option_keys else "")
+        for key in option_keys:
+            rb = tk.Radiobutton(
                 self.options_frame,
-                text=label,
+                text=options_map.get(key, key),
                 variable=self.selected_value,
                 value=key,
-                font=("Arial", 11),
-                anchor="w",
-                justify="left",
-            ).pack(anchor="w", pady=4)
+                tristatevalue="__tristate__",
+                bg="white",
+                activebackground="#FCE4EC",
+                selectcolor="white",
+                font=("Segoe UI", 11),
+                wraplength=wrap,
+                justify=tk.LEFT,
+                anchor=tk.W,
+                padx=4,
+                pady=2,
+                cursor="hand2",
+            )
+            rb.pack(fill=tk.X, pady=2)
+            self._wrappable.append(rb)
+
+        self.root.update_idletasks()
+        self._update_scroll()
 
     def submit_answer(self) -> None:
         if self.current_question_fact is None:
             return
 
-        chosen = self.selected_value.get()
-        if not chosen:
-            messagebox.showwarning("Selection required", "Please select an option.")
+        val = self.selected_value.get()
+        if not val:
+            messagebox.showwarning(
+                self._ui("window_title", "Selection required"),
+                self._ui("select_option_warning", "Please select an option."),
+            )
             return
 
         try:
-            self.gateway.submit_answer(self.current_question_fact, self.current_attribute, chosen)
+            self.gateway.submit_answer(
+                self.current_question_fact, self.current_attribute, val
+            )
         except ValueError as exc:
             messagebox.showerror("Invalid value", str(exc))
             return
 
         self.render_state()
 
-    def load_translation(self):
-        with open(RESOURCES_PATH, "r", encoding="utf-8") as file:
-            self.translationData = json.load(file)
+    def init_translations(self) -> None:
+        self.language_files.clear()
 
-    def reload(self):
-        self.load_translation()
-        self.restart()
+        for path in self.resources_dir.glob("questions.*.json"):
+            lang_code = path.name.split(".")[1]
+            self.language_files[lang_code] = path
+
+        if RESOURCES_PATH.exists():
+            self.language_files[self.lang] = RESOURCES_PATH
+
+        if not self.language_files:
+            raise FileNotFoundError(
+                f"No questions.*.json files found in {self.resources_dir}"
+            )
+
+        if self.lang not in self.language_files:
+            self.lang = sorted(self.language_files)[0]
+
+        self.translationData = self._read_language(self.lang)
+
+    def _read_language(self, lang_code: str) -> dict:
+        path = self.language_files[lang_code]
+        with open(path, "r", encoding="utf-8") as file:
+            return json.load(file)
+
+    def switch_language(self, lang_code: str) -> None:
+        if lang_code in self.language_files and lang_code != self.lang:
+            try:
+                data = self._read_language(lang_code)
+            except (OSError, json.JSONDecodeError) as exc:
+                messagebox.showerror("Translation error", str(exc))
+                return
+            self.lang = lang_code
+            self.translationData = data
+            self.render_state(keep_selection=True)
+
+    def go_back(self) -> None:
+        self.gateway.go_back()
+        self.render_state()
 
     def restart(self) -> None:
         self.gateway.reset()

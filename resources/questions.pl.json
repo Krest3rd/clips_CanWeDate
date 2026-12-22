@@ -12,10 +12,45 @@
             "text": "Kto lub co to jest?",
             "options": {
                 "ghost": "To duch, który mnie nawiedza",
-                "lovebot": "To mój lovebot",
                 "friends_ex": "To były/była mojego najlepszego przyjaciela",
                 "console": "To mój XBOX/WII/PlayStation",
-                "pet": "To mój zwierzak lub inne zwierzę"
+                "pet": "To mój zwierzak lub inne zwierzę",
+                "lovebot": "To mój lovebot"
+            }
+        },
+        "q_specific_professional": {
+            "text": "Kto lub co to jest?",
+            "options": {
+                "costar": "To mój/moja partner/ka z planu",
+                "stalker": "To mój stalker",
+                "therapist": "To mój terapeuta",
+                "social_worker": "To mój pracownik socjalny",
+                "landlord": "To mój właściciel mieszkania",
+                "physician": "To mój lekarz",
+                "boss_coworker": "To mój szef/współpracownik",
+                "professor": "To mój wykładowca/profesor",
+                "student": "To mój uczeń/student",
+                "teacher": "To mój nauczyciel"
+            }
+        },
+        "q_are_you_related": {
+            "text": "Czy jesteście spokrewnieni?",
+            "options": {
+                "yes": "Tak",
+                "no": "Nie"
+            }
+        },
+        "q_specific_personal": {
+            "text": "Kto lub co to jest?",
+            "options": {
+                "missed_connection": "To osoba z ogłoszenia „szukam Cię” (missed connection)",
+                "friends_sibling": "To rodzeństwo mojego najlepszego przyjaciela",
+                "dealer": "To mój diler",
+                "roommate": "To mój współlokator",
+                "soulmate": "To moja bratnia dusza",
+                "cellmate": "To mój współwięzień z celi",
+                "dungeon_master": "To mój Mistrz Gry (Dungeon Master)",
+                "hs_crush": "To moja szkolna sympatia z liceum"
             }
         },
         "q_ghost_like_movie": {
@@ -64,7 +99,7 @@
             "text": "Poważnie? Chcesz umawiać się ze zwierzęciem?",
             "options": {
                 "yes": "Tak",
-                "not_exacly": "No dobrze, może nie dosłownie „umawiać”, ale..."
+                "not_exactly": "No dobrze, może nie dosłownie „umawiać”, ale..."
             }
         },
         "q_pet_farmer": {
@@ -87,6 +122,174 @@
                 "yes": "Tak",
                 "no": "Nie"
             }
+        },
+        "q_costar_publicity": {
+            "text": "Czy próbujesz tylko narobić szumu i rozwiać pewne plotki?",
+            "options": {
+                "yes": "Tak",
+                "no": "Nie"
+            }
+        },
+        "q_stalker_order": {
+            "text": "Czy w grę wchodzi zakaz zbliżania się?",
+            "options": {
+                "yes": "Tak",
+                "no": "Nie"
+            }
+        },
+        "q_stalker_only_one": {
+            "text": "Kiedy wreszcie zrozumiesz, że tylko ja kiedykolwiek będę Cię kochać?!",
+            "options": {
+                "today": "Dzisiaj?",
+                "never": "Nigdy"
+            }
+        },
+        "q_therapist_crazy": {
+            "text": "Czy jesteś szalony/a?",
+            "options": {
+                "maybe": "Może trochę",
+                "no": "Nie wydaje mi się"
+            }
+        },
+        "q_social_worker_kids": {
+            "text": "Czy to tylko próba odzyskania dzieci?",
+            "options": {
+                "yes": "Tak",
+                "no": "Nie"
+            }
+        },
+        "q_landlord_city": {
+            "text": "Czy mieszkasz w Nowym Jorku albo San Francisco?",
+            "options": {
+                "yes": "Tak",
+                "no": "Nie"
+            }
+        },
+        "q_physician_health": {
+            "text": "Czy Twoje zdrowie jest poważnie zagrożone?",
+            "options": {
+                "yes": "Tak",
+                "no": "Nie"
+            }
+        },
+        "q_job_sucks": {
+            "text": "Czy Twoja praca jest do bani?",
+            "options": {
+                "yes": "Tak",
+                "no": "Nie"
+            }
+        },
+        "q_student_where_teach": {
+            "text": "Gdzie uczysz?",
+            "options": {
+                "college": "Na uczelni wyższej",
+                "lower": "Poniżej studiów"
+            }
+        },
+        "q_minor_check": {
+            "text": "Hej, mówisz tu o seksie z nieletnim/nieletnią, prawda?",
+            "options": {
+                "yes": "Tak",
+                "no": "Nie, oczywiście, że nie"
+            }
+        },
+        "q_missed_lonely": {
+            "text": "Jak bardzo jesteś samotny/a?",
+            "options": {
+                "not_at_all": "W ogóle",
+                "a_little": "Trochę"
+            }
+        },
+        "q_sibling_crazy": {
+            "text": "Czy jesteś szalony/a?",
+            "options": {
+                "dont_think_so": "Nie sądzę",
+                "a_little": "Trochę"
+            }
+        },
+        "q_dealer_high": {
+            "text": "Chcesz się zjarać?",
+            "options": {
+                "yes": "Tak",
+                "no": "Nie"
+            }
+        },
+        "q_roommate_drama": {
+            "text": "Czy lubisz dramy?",
+            "options": {
+                "yes": "Tak",
+                "no": "Nie"
+            }
+        },
+        "q_soulmate_done": {
+            "text": "Czy skończyłeś/aś już uprawiać seks z innymi ludźmi?",
+            "options": {
+                "yes": "Tak",
+                "no": "Nie"
+            }
+        },
+        "q_cellmate_choice": {
+            "text": "Czy naprawdę masz w tej sprawie jakiś wybór?",
+            "options": {
+                "yes": "Tak",
+                "no": "Nie"
+            }
+        },
+        "q_related_blood": {
+            "text": "Więzami krwi?",
+            "options": {
+                "yes": "Tak",
+                "no": "Nie"
+            }
+        },
+        "q_related_type_blood": {
+            "text": "Jak dokładnie jesteście spokrewnieni więzami krwi?",
+            "options": {
+                "close_family": "To mój brat, siostra, kuzyn/ka pierwszego stopnia, ciocia, wujek, rodzic, dziadek/babcia lub dziecko",
+                "second_cousin": "To mój kuzyn/ka drugiego stopnia, półkuzyn/ka lub dalszy krewny"
+            }
+        },
+        "q_related_type_nonblood": {
+            "text": "Jak dokładnie jesteście spokrewnieni?",
+            "options": {
+                "brothers_wifes_cousin": "To kuzyn/ka żony mojego brata, uwierzysz?",
+                "step_adopted": "To moje przyrodnie lub adoptowane rodzeństwo albo dziecko"
+            }
+        },
+        "q_step_parents_married": {
+            "text": "Czy rodzice nadal są małżeństwem?",
+            "options": {
+                "yes": "Tak",
+                "no": "Nie"
+            }
+        },
+        "q_step_woody_allen": {
+            "text": "Czy jesteś Woodym Allenem?",
+            "options": {
+                "yes": "Tak",
+                "no": "Nie"
+            }
+        },
+        "q_step_grow_up": {
+            "text": "Czy dorastaliście razem, np. od dzieciństwa?",
+            "options": {
+                "yes": "Tak",
+                "no": "Nie"
+            }
+        },
+        "q_cousin_in_love": {
+            "text": "Czy naprawdę się kochasz, czy po prostu jesteś zdesperowany/a?",
+            "options": {
+                "in_love": "Nie, to naprawdę miłość. Jestem pewien/pewna",
+                "desperate": "Boże, jestem tak bardzo zdesperowany/a"
+            }
+        },
+        "q_cousin_rural": {
+            "text": "Czy mieszkasz na słabo zaludnionym terenie albo na Południu?",
+            "options": {
+                "yes": "Tak",
+                "no": "Nie"
+            }
         }
     },
     "verdicts": {
@@ -96,7 +299,31 @@
         "v_console_no": "ODŁÓŻ PADA I IDŹ POD PRYSZNIC. TWOJE GENITALIA CI PODZIĘKUJĄ.",
         "v_absolutely_not": "ABSOLUTNIE NIE!!!",
         "v_probably_better_not": "CHYBA LEPIEJ NIE",
-        "v_game_on": "NA TEN MOMENT TO NAJLEPSZE WYJŚCIE. GRAJ DALEJ!",
-        "v_downlow": "MYŚLĘ, ŻE JEST OK, ALE TRZYMAJ TO W TAJEMNICY."
+        "v_downlow": "MYŚLĘ, ŻE JEST OK, ALE CHYBA POWINIENEŚ/POWINNAŚ TRZYMAĆ TO W TAJEMNICY.",
+        "v_costar_pattinson": "CZEŚĆ, ROBERT PATTINSON.",
+        "v_costar_tape": "NIEZALECANE, ALE POZWOLIMY, JEŚLI NAGRACIE SEKSTAŚMĘ.",
+        "v_left_ok": "ŚMIAŁO! (DO DZIEŁA!)",
+        "v_bone": "ŚMIAŁO! (KOŚĆ / DO DZIEŁA!)",
+        "v_screw": "ŚMIAŁO! (ŚRUBA / DO DZIEŁA!)",
+        "v_whatever_it_takes": "ZRÓB, CO TRZEBA",
+        "v_bad_liar": "KIEPSKI Z CIEBIE KŁAMCA",
+        "v_awesome_roommate": "ŚWIETNIE! WYCHODZENIE Z DOMU I ZAKŁADANIE UBRAŃ TO DWIE NAJGORSZE RZECZY W RANDKOWANIU. WIĘC TO WŁAŚNIE JEDNA Z LEPSZYCH DECYZJI W TWOIM ŻYCIU! ŚMIAŁO!",
+        "v_give_it_a_shot": "CÓŻ, TO DOŚĆ OCZYWISTE, ALE ŚMIAŁO, SPRÓBUJ.",
+        "v_dungeon_master": "TAK, NA MIŁOŚĆ BOSKĄ, NIECH KTOŚ WRESZCIE PRZEŚPI SIĘ Z MISTRZEM GRY.",
+        "v_disgust_me": "NIE ZROZUMIAŁEŚ/AŚ SENSU TEGO SCHEMATU I BRZYDZISZ MNIE.",
+        "v_thought_crime": "MYŚLOZBRODNIA! NASI AGENCI ZOSTALI WYSŁANI DO TWOJEJ LOKALIZACJI. OPÓR JEST BEZCELOWY.",
+        "v_hang_in_there": "TRZYMAJ SIĘ, KOLEGO. ZNAJDZIESZ KOGOŚ INNEGO.",
+        "v_make_it_happen": "ZAPNIJ PASY I DZIAŁAJ, KAPITANIE"
+    },
+    "language_name": "Polski",
+    "ui": {
+        "window_title": "Can We Date? — System Ekspercki",
+        "header_title": "Can We Date?",
+        "language_label": "Język:",
+        "next_button": "Dalej →",
+        "back_button": "← Wstecz",
+        "restart_button": "Zacznij od nowa",
+        "select_option_warning": "Wybierz odpowiedź przed przejściem dalej.",
+        "verdict_title": "Werdykt"
     }
 }

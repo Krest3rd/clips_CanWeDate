@@ -1,19 +1,18 @@
-; --- Branch: Ghost ---
 (defrule ask-ghost-movie
   (relationship ghost)
   (not (like_ghost_movie ?))
   (not (verdict))
   =>
-  (assert (ui-question (id q_ghost_like_movie) (attribute like_ghost_movie)))
+  (assert (ui-question (id q_ghost_like_movie) (attribute like_ghost_movie) (options yes no)))
 )
 
-(defrule question-ghost-if-living
+(defrule ask-ghost-if-living
   (relationship ghost)
   (like_ghost_movie no)
   (not (if_ghost_alive ?))
   (not (verdict))
   =>
-  (assert (ui-question (id q_if_ghost_living) (attribute if_ghost_alive)))
+  (assert (ui-question (id q_if_ghost_living) (attribute if_ghost_alive) (options yes no)))
 )
 
 (defrule verdict-ghost-yes
