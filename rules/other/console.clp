@@ -1,10 +1,9 @@
-; --- Branch: Console ---
 (defrule ask-console-age
   (relationship console)
   (not (console_age ?))
   (not (verdict))
   =>
-  (assert (ui-question (id q_console_age) (attribute console_age)))
+  (assert (ui-question (id q_console_age) (attribute console_age) (options underage adult)))
 )
 
 (defrule ask-console-alone
@@ -13,7 +12,7 @@
   (not (console_alone ?))
   (not (verdict))
   =>
-  (assert (ui-question (id q_console_alone) (attribute console_alone)))
+  (assert (ui-question (id q_console_alone) (attribute console_alone) (options yes no)))
 )
 
 (defrule verdict-console-yes

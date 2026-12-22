@@ -12,10 +12,10 @@
             "text": "Who or what is it?",
             "options": {
                 "ghost": "It's a ghost that's been haunting me",
-                "lovebot": "It's my lovebot",
                 "friends_ex": "It's my best friend's ex",
                 "console": "It's my XBOX/WII/PlayStation",
-                "pet": "It's my pet or other animal"
+                "pet": "It's my pet or other animal",
+                "lovebot": "It's my lovebot"
             }
         },
         "q_specific_professional": {
@@ -24,16 +24,39 @@
                 "costar": "It's my costar",
                 "stalker": "It's my stalker",
                 "therapist": "It's my therapist",
-                "social-worker": "It's my social worker",
+                "social_worker": "It's my social worker",
                 "landlord": "It's my landlord",
                 "physician": "It's my physician",
-                "boss_coworker": "It's my boss/coworker"
+                "boss_coworker": "It's my boss/coworker",
+                "professor": "It's my professor",
+                "student": "It's my student",
+                "teacher": "It's my teacher"
+            }
+        },
+        "q_are_you_related": {
+            "text": "Are you related?",
+            "options": {
+                "yes": "Yes",
+                "no": "No"
+            }
+        },
+        "q_specific_personal": {
+            "text": "Who or what is it?",
+            "options": {
+                "missed_connection": "It's my missed connection",
+                "friends_sibling": "It's my best friend's sibling",
+                "dealer": "It's my dealer",
+                "roommate": "It's my roommate",
+                "soulmate": "It's my soulmate",
+                "cellmate": "It's my cellmate",
+                "dungeon_master": "It's my dungeon master",
+                "hs_crush": "It's my high school crush"
             }
         },
         "q_ghost_like_movie": {
             "text": "Like in that Demi Moore / Patrick Swayze movie?",
             "options": {
-                "yes": "Yes, exacly like that!",
+                "yes": "Yes, exactly like that!",
                 "no": "No, it's really nothing like that!"
             }
         },
@@ -47,7 +70,7 @@
         "q_ex_how_long": {
             "text": "How long since they stopped dating?",
             "options": {
-                "didnt": "Well,technically, they haven't, really...",
+                "didnt": "Well, technically, they haven't, really...",
                 "awhile": "Oh, it's been a while"
             }
         },
@@ -76,7 +99,7 @@
             "text": "Seriously? Like, you want to date an animal?",
             "options": {
                 "yes": "Yes",
-                "not_exacly": "Ok, well, not \"date\" per se but..."
+                "not_exactly": "Ok, well, not \"date\" per se but..."
             }
         },
         "q_pet_farmer": {
@@ -155,6 +178,118 @@
                 "yes": "Yes",
                 "no": "No"
             }
+        },
+        "q_student_where_teach": {
+            "text": "Where do you teach?",
+            "options": {
+                "college": "College",
+                "lower": "Below college"
+            }
+        },
+        "q_minor_check": {
+            "text": "Whoa, you're talking about having sex with a minor, right?",
+            "options": {
+                "yes": "Yes",
+                "no": "No, of course not"
+            }
+        },
+        "q_missed_lonely": {
+            "text": "How lonely are you?",
+            "options": {
+                "not_at_all": "Not at all",
+                "a_little": "A little"
+            }
+        },
+        "q_sibling_crazy": {
+            "text": "Are you crazy?",
+            "options": {
+                "dont_think_so": "I don't think so",
+                "a_little": "A little"
+            }
+        },
+        "q_dealer_high": {
+            "text": "Do you wanna get high?",
+            "options": {
+                "yes": "Yes",
+                "no": "No"
+            }
+        },
+        "q_roommate_drama": {
+            "text": "Do you like drama?",
+            "options": {
+                "yes": "Yes",
+                "no": "No"
+            }
+        },
+        "q_soulmate_done": {
+            "text": "Are you done having sex with other people?",
+            "options": {
+                "yes": "Yes",
+                "no": "No"
+            }
+        },
+        "q_cellmate_choice": {
+            "text": "Do you really have a choice in the matter?",
+            "options": {
+                "yes": "Yes",
+                "no": "No"
+            }
+        },
+        "q_related_blood": {
+            "text": "By blood?",
+            "options": {
+                "yes": "Yes",
+                "no": "No"
+            }
+        },
+        "q_related_type_blood": {
+            "text": "How are you related by blood?",
+            "options": {
+                "close_family": "It's my brother, sister, first cousin, aunt, uncle, parent, grandparent, or child",
+                "second_cousin": "It's my second cousin, half-cousin or more distant"
+            }
+        },
+        "q_related_type_nonblood": {
+            "text": "How are you related?",
+            "options": {
+                "brothers_wifes_cousin": "It's my brother's wife's cousin, if you can believe it",
+                "step_adopted": "It's my step or adopted sibling or child"
+            }
+        },
+        "q_step_parents_married": {
+            "text": "Are the parents still married?",
+            "options": {
+                "yes": "Yes",
+                "no": "No"
+            }
+        },
+        "q_step_woody_allen": {
+            "text": "Are you Woody Allen?",
+            "options": {
+                "yes": "Yes",
+                "no": "No"
+            }
+        },
+        "q_step_grow_up": {
+            "text": "Did you grow up together, like from childhood?",
+            "options": {
+                "yes": "Yes",
+                "no": "No"
+            }
+        },
+        "q_cousin_in_love": {
+            "text": "Are you really in love or just desperate?",
+            "options": {
+                "in_love": "No, it's really love. I'm sure",
+                "desperate": "God, I am so desperate"
+            }
+        },
+        "q_cousin_rural": {
+            "text": "Do you live in a sparsely populated area? Or the South?",
+            "options": {
+                "yes": "Yes",
+                "no": "No"
+            }
         }
     },
     "verdicts": {
@@ -164,11 +299,31 @@
         "v_console_no": "PUT DOWN THE CONTROLLER AND GO TAKE A SHOWER. YOUR GENITALS WILL THANK YOU.",
         "v_absolutely_not": "ABSOLUTELY NOT!!!",
         "v_probably_better_not": "PROBABLY BETTER NOT",
-        "v_downlow": "I GUESS IT'S OK, BUT KEEP IT ON THE DOWNLOW.",
+        "v_downlow": "I GUESS IT'S OK, BUT YOU SHOULD PROBABLY KEEP IT ON THE DOWNLOW.",
         "v_costar_pattinson": "HI, ROBERT PATTINSON.",
         "v_costar_tape": "NOT ADVISED, BUT WE'LL ALLOW IT IF YOU MAKE A SEX TAPE.",
-        "v_left_ok": "INSERT LEFT OK PICTURE HERE",
-        "v_bone": "INSERT BONE PICTURE HERE",
-        "v_whatever_it_takes": "DO WHATEVER IT TAKES"
+        "v_left_ok": "GO FOR IT!",
+        "v_bone": "BONE! (GO FOR IT!)",
+        "v_screw": "SCREW! (GO FOR IT!)",
+        "v_whatever_it_takes": "DO WHATEVER IT TAKES",
+        "v_bad_liar": "YOU'RE A BAD LIAR",
+        "v_awesome_roommate": "AWESOME! LEAVING THE HOUSE AND PUTTING ON CLOTHES ARE TWO OF THE WORST PARTS OF DATING. SO THIS IS ACTUALLY ONE OF THE BETTER DECISIONS YOU'LL EVER MAKE! GO FOR IT!",
+        "v_give_it_a_shot": "WELL, IT'S PRETTY OBVIOUS, BUT GO AHEAD AND GIVE IT A SHOT.",
+        "v_dungeon_master": "YES, FOR THE LOVE OF GOD, SOMEONE PLEASE HAVE SEX WITH THE DUNGEON MASTER.",
+        "v_disgust_me": "YOU'VE MISSED THE POINT OF THIS CHART, AND YOU DISGUST ME.",
+        "v_thought_crime": "THOUGHT-CRIME! OUR AGENTS HAVE BEEN SENT TO YOUR LOCATION. RESISTANCE IS USELESS.",
+        "v_hang_in_there": "HANG IN THERE, PAL. YOU'LL MEET SOMEONE ELSE.",
+        "v_make_it_happen": "MAKE IT HAPPEN, CAPTAIN"
+    },
+    "language_name": "English",
+    "ui": {
+        "window_title": "Can We Date? — Expert System",
+        "header_title": "Can We Date?",
+        "language_label": "Language:",
+        "next_button": "Next →",
+        "back_button": "← Back",
+        "restart_button": "Start Over",
+        "select_option_warning": "Please select an option before continuing.",
+        "verdict_title": "Verdict"
     }
 }

@@ -2,24 +2,24 @@
   (relationship stalker)
   (not (stalker_order ?))
   (not (verdict))
-=>
-  (assert (ui-question (id q_stalker_order) (attribute stalker_order)))
+  =>
+  (assert (ui-question (id q_stalker_order) (attribute stalker_order) (options yes no)))
 )
 
 (defrule ask-stalker-only-one
   (relationship stalker)
   (stalker_order yes)
-  (not (stalker-only-one ?))
+  (not (stalker_only_one ?))
   (not (verdict))
-=>
-  (assert (ui-question (id q_stalker_only_one) (attribute stalker_only_one)))
+  =>
+  (assert (ui-question (id q_stalker_only_one) (attribute stalker_only_one) (options today never)))
 )
 
 (defrule verdict-stalker-left-ok
   (relationship stalker)
   (stalker_only_one today)
   (not (verdict))
-=>
+  =>
   (assert (verdict (code v_left_ok)))
 )
 
@@ -30,6 +30,6 @@
     (stalker_only_one never)
   )
   (not (verdict))
-=>
+  =>
   (assert (verdict (code v_probably_better_not)))
 )
